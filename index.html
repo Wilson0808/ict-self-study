@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HKDSE ICT 溫習平台總目錄：涵蓋必修 A 至 E 書及選修 A、C 書共 36 個獨立互動溫習單元。">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900' font-size='24'%3EICT%3C/text%3E%3C/svg%3E">
+    <title>HKDSE ICT 溫習平台｜36 課總目錄</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, Noto Sans TC & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-base shadow-sm shadow-indigo-200 shrink-0">
+                    ICT
+                </div>
+                <div>
+                    <h1 class="font-black text-slate-900 text-base sm:text-lg leading-tight tracking-tight">ICT 溫習平台・總目錄</h1>
+                    <p class="text-xs text-slate-500">必修 A–E（23 課）＋ 選修 A、C（13 課）｜共 36 單元</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="openGuideModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>GitHub 上載指南</span>
+                </button>
+                <button onclick="openManagerModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-200 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>管理課堂狀態</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- ==================== HERO & LIVE STATS ==================== -->
+        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                        分課獨立溫習系統（共 36 個 HTML 單元）
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">選擇書本與課次，開始分課溫習</h2>
+                    <p class="text-sm text-slate-500 max-w-2xl leading-relaxed">
+                        每一課均對應同一資料夾下的獨立 HTML 檔案（例如 <code class="font-mono bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded-md text-xs font-bold">a1.html</code> 至 <code class="font-mono bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded-md text-xs font-bold">ec8.html</code>）。完成新課堂後，只需將檔案上載至 GitHub 並更新目錄狀態即可。
+                    </p>
+                </div>
+
+                <!-- View Mode Switch -->
+                <div class="inline-flex bg-slate-100 p-1 rounded-2xl self-start lg:self-center shrink-0">
+                    <button onclick="setViewMode('cards')" id="view-btn-cards" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm">
+                        分書卡片視圖
+                    </button>
+                    <button onclick="setViewMode('table')" id="view-btn-table" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                        36 課檔名總表
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Overview Metric Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Total Lessons -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+                    <div class="text-xs font-bold text-slate-500">課程總單元</div>
+                    <div class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 font-mono">36 <span class="text-xs font-sans font-medium text-slate-400">課</span></div>
+                    <div class="text-[11px] text-slate-500 mt-1.5">必修 23 課 ・ 選修 13 課</div>
+                </div>
+
+                <!-- Ready / Published -->
+                <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200/70">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">已上線單元</span>
+                        <span id="stat-ready-pct" class="text-xs font-black text-emerald-700 font-mono">0%</span>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-900 mt-1 font-mono">
+                        <span id="stat-ready-count">0</span>
+                        <span class="text-sm font-medium text-emerald-600/70">/ 36</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-emerald-200/70 rounded-full mt-2 overflow-hidden">
+                        <div id="stat-ready-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Session Completed -->
+                <div class="bg-indigo-50/60 rounded-2xl p-4 border border-indigo-200/70">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-indigo-800">本次已標記溫習</span>
+                        <span id="stat-done-pct" class="text-xs font-black text-indigo-700 font-mono">0%</span>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-indigo-900 mt-1 font-mono">
+                        <span id="stat-done-count">0</span>
+                        <span class="text-sm font-medium text-indigo-600/70">/ 36</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-indigo-200/70 rounded-full mt-2 overflow-hidden">
+                        <div id="stat-done-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Books Count -->
+                <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/70">
+                    <div class="text-xs font-bold text-amber-800">涵蓋書冊</div>
+                    <div class="text-2xl sm:text-3xl font-black text-amber-900 mt-1 font-mono">7 <span class="text-xs font-sans font-medium text-amber-700/80">冊</span></div>
+                    <div class="text-[11px] text-amber-800/80 mt-1.5">A、B、C、D、E、選修 A、C</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEARCH & FILTER TOOLBAR ==================== -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
+            <!-- Top Row: Search + Section Filter + Ready Filter -->
+            <div class="flex flex-col md:flex-row gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input
+                        type="text"
+                        id="search-input"
+                        oninput="handleSearch(this.value)"
+                        placeholder="搜尋書本、課次、檔名（如 a1.html、ec5、選修C）或關鍵字..."
+                        class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm transition"
+                    >
+                    <button id="search-clear-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60" aria-label="清除搜尋">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Part Filter (All / Compulsory / Elective) -->
+                <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start md:self-auto shrink-0">
+                    <button onclick="setPartFilter('all')" data-part="all" class="part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">全部 (36)</button>
+                    <button onclick="setPartFilter('compulsory')" data-part="compulsory" class="part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">必修 (23)</button>
+                    <button onclick="setPartFilter('elective')" data-part="elective" class="part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">選修 (13)</button>
+                </div>
+
+                <!-- Status Filter -->
+                <select id="status-filter" onchange="setStatusFilter(this.value)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-100">
+                    <option value="all">狀態：全部顯示</option>
+                    <option value="ready">只看已上線單元</option>
+                    <option value="pending">只看待製作單元</option>
+                    <option value="completed">只看已標記溫習</option>
+                </select>
+            </div>
+
+            <!-- Book Quick Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100" id="book-filter-pills">
+                <!-- Rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== CONTENT AREA: CARDS VIEW ==================== -->
+        <section id="cards-view" class="space-y-6">
+            <!-- Rendered dynamically by JavaScript -->
+        </section>
+
+        <!-- ==================== CONTENT AREA: TABLE VIEW ==================== -->
+        <section id="table-view" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base">36 個單元 HTML 檔名對照總表</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">將所有課堂 HTML 檔案依下表檔名放置於與本首頁（<code class="font-mono font-bold text-indigo-700">index.html</code>）相同的 GitHub 目錄內即可自動連結。</p>
+                </div>
+                <span id="table-match-count" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">顯示 36 課</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
+                            <th class="p-3.5 whitespace-nowrap">編號</th>
+                            <th class="p-3.5 whitespace-nowrap">所屬書冊</th>
+                            <th class="p-3.5">課次與課題名稱</th>
+                            <th class="p-3.5 whitespace-nowrap">GitHub 檔名</th>
+                            <th class="p-3.5 whitespace-nowrap">上線狀態</th>
+                            <th class="p-3.5 text-center whitespace-nowrap">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-view-body" class="divide-y divide-slate-100 text-sm">
+                        <!-- Rendered by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empty Search Result State -->
+        <section id="empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">找不到符合條件的課堂</h3>
+            <p class="text-sm text-slate-500">請嘗試更改搜尋關鍵字，或重設書冊及狀態篩選。</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">重設全部篩選</button>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>HKDSE ICT 分課溫習平台・總目錄首頁（共 36 個獨立單元）</div>
+            <div>提示：上載至 GitHub Pages 時，請將此檔命名為 <code class="font-mono font-bold text-slate-700">index.html</code></div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PENDING LESSON PROMPT ==================== -->
+    <div id="pending-modal" onclick="if(event.target===this) closePendingModal()" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="pm-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-1.5">待製作單元</span>
+                    <h3 id="pm-title" class="text-lg font-black text-slate-900">A書 第 1 課</h3>
+                </div>
+                <button onclick="closePendingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                此單元目前在目錄中標記為「<strong>待製作</strong>」。當你把對應的 <code id="pm-filename" class="font-mono font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">a1.html</code> 上載到同一個 GitHub 資料夾後，便可直接開啟，或於「管理課堂狀態」將它改為已上線。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
+                <button onclick="closePendingModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">稍後再來</button>
+                <a id="pm-direct-link" href="#" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold text-center transition">仍要嘗試開啟檔案 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: GITHUB PAGES GUIDE ==================== -->
+    <div id="guide-modal" onclick="if(event.target===this) closeGuideModal()" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">GitHub Pages 檔案結構與上載步驟</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">保持固定檔名，即可隨做隨上載，無須每次修改連結</p>
+                </div>
+                <button onclick="closeGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700">
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 font-mono text-xs leading-relaxed overflow-x-auto">
+                    <div class="text-amber-300 font-bold mb-1">你的 GitHub Repository 根目錄結構：</div>
+                    <div>📁 ict-self-study/</div>
+                    <div>├── <span class="text-emerald-400 font-bold">index.html</span>        <span class="text-slate-400">← 本總目錄首頁（上載時命名為 index.html）</span></div>
+                    <div>├── a1.html ~ a5.html  <span class="text-slate-400">← A書 第 1 至 5 課（5 個檔）</span></div>
+                    <div>├── b1.html ~ b3.html  <span class="text-slate-400">← B書 第 1 至 3 課（3 個檔）</span></div>
+                    <div>├── c1.html ~ c6.html  <span class="text-slate-400">← C書 第 1 至 6 課（6 個檔）</span></div>
+                    <div>├── d1.html ~ d6.html  <span class="text-slate-400">← D書 第 1 至 6 課（6 個檔）</span></div>
+                    <div>├── e1.html ~ e3.html  <span class="text-slate-400">← E書 第 1 至 3 課（3 個檔）</span></div>
+                    <div>├── ea1.html ~ ea5.html <span class="text-slate-400">← 選修 A書 第 1 至 5 課（5 個檔）</span></div>
+                    <div>└── ec1.html ~ ec8.html <span class="text-slate-400">← 選修 C書 第 1 至 8 課（8 個檔）</span></div>
+                </div>
+                <ol class="list-decimal list-inside space-y-2 leading-relaxed">
+                    <li>在 GitHub 建立新倉庫（Repository，設為 Public），把本頁存為 <code class="font-mono font-bold text-indigo-700">index.html</code> 上載。</li>
+                    <li>到倉庫的 <strong>Settings → Pages → Branch</strong> 選擇 <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">main</code> / <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">/ (root)</code> 並儲存，數十秒後即可獲得專屬網站網址。</li>
+                    <li>往後每完成一課（例如 <code class="font-mono font-bold text-indigo-700">a1.html</code>），只需直接上載到同一個目錄，然後點按右上角「<strong>管理課堂狀態</strong>」填入課題名稱、勾選已上線，並把生成的設定碼貼回 <code class="font-mono font-bold text-indigo-700">index.html</code> 即可！</li>
+                    <li>每一課的 HTML 頁面上方亦可加上「← 返回總目錄 (<code class="font-mono">index.html</code>)」按鈕，瀏覽體驗會像完整 App 一樣流暢。</li>
+                </ol>
+            </div>
+            <div class="p-4 border-t border-slate-100 flex justify-end">
+                <button onclick="closeGuideModal()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">明白！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: CURRICULUM MANAGER (EDIT & EXPORT CONFIG) ==================== -->
+    <div id="manager-modal" onclick="if(event.target===this) closeManagerModal()" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">管理課堂名稱與上線狀態</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">在此更新任何一課的課題名稱並切換「已上線」，完成後點按下方「複製設定碼」貼回程式碼即可永久生效。</p>
+                </div>
+                <button onclick="closeManagerModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Book Tabs inside Manager -->
+            <div class="px-5 pt-3 pb-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5" id="manager-book-tabs">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Editable Lesson List -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-3" id="manager-lesson-list">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Footer with Copy Config Code -->
+            <div class="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-slate-500">修改會即時預覽於畫面；如要同步到 GitHub，請複製設定碼覆蓋 <code class="font-mono font-bold text-slate-700">CURRICULUM_DATA</code> 區塊。</p>
+                <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button onclick="copyCurriculumConfig()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        複製設定碼 (覆蓋 GitHub)
+                    </button>
+                    <button onclick="closeManagerModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold transition">
+                        完成預覽
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-lg"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           1. CURRICULUM DATA CONFIG (日後新增或上線課堂時，只需更新此區塊！)
+           - 共 7 本書、36 個獨立 HTML 單元
+           - 將 ready 改為 true 並填入課題名稱 (topic)，該課卡片即會轉為「已上線」狀態
+        ========================================================================= */
+        const CURRICULUM_DATA = [
+            {
+                bookId: 'A',
+                shortName: 'A書',
+                name: '必修 A書｜資訊處理',
+                part: 'compulsory',
+                color: 'indigo',
+                description: '涵蓋數據表示、數據控制、文字與多媒體及資訊處理概念（第 1 至 5 課）。',
+                lessons: [
+                    { id: 'a1', code: 'A-01', num: 1, file: 'a1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'a2', code: 'A-02', num: 2, file: 'a2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'a3', code: 'A-03', num: 3, file: 'a3.html', topic: '待填入課題名稱（第 3 課）', ready: false },
+                    { id: 'a4', code: 'A-04', num: 4, file: 'a4.html', topic: '待填入課題名稱（第 4 課）', ready: false },
+                    { id: 'a5', code: 'A-05', num: 5, file: 'a5.html', topic: '待填入課題名稱（第 5 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'B',
+                shortName: 'B書',
+                name: '必修 B書｜電腦系統基礎',
+                part: 'compulsory',
+                color: 'sky',
+                description: '涵蓋電腦硬件架構、系統軟件及電腦運作原理（第 1 至 3 課）。',
+                lessons: [
+                    { id: 'b1', code: 'B-01', num: 1, file: 'b1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'b2', code: 'B-02', num: 2, file: 'b2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'b3', code: 'B-03', num: 3, file: 'b3.html', topic: '待填入課題名稱（第 3 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'C',
+                shortName: 'C書',
+                name: '必修 C書｜互聯網及其應用',
+                part: 'compulsory',
+                color: 'emerald',
+                description: '涵蓋網絡基礎、通訊協定、互聯網服務、網頁技術及網絡保安（第 1 至 6 課）。',
+                lessons: [
+                    { id: 'c1', code: 'C-01', num: 1, file: 'c1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'c2', code: 'C-02', num: 2, file: 'c2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'c3', code: 'C-03', num: 3, file: 'c3.html', topic: '待填入課題名稱（第 3 課）', ready: false },
+                    { id: 'c4', code: 'C-04', num: 4, file: 'c4.html', topic: '待填入課題名稱（第 4 課）', ready: false },
+                    { id: 'c5', code: 'C-05', num: 5, file: 'c5.html', topic: '待填入課題名稱（第 5 課）', ready: false },
+                    { id: 'c6', code: 'C-06', num: 6, file: 'c6.html', topic: '待填入課題名稱（第 6 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'D',
+                shortName: 'D書',
+                name: '必修 D書｜計算思維與程式編寫',
+                part: 'compulsory',
+                color: 'violet',
+                description: '涵蓋問題拆解、演算法設計、流程圖、程式控制結構及測試除錯（第 1 至 6 課）。',
+                lessons: [
+                    { id: 'd1', code: 'D-01', num: 1, file: 'd1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'd2', code: 'D-02', num: 2, file: 'd2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'd3', code: 'D-03', num: 3, file: 'd3.html', topic: '待填入課題名稱（第 3 課）', ready: false },
+                    { id: 'd4', code: 'D-04', num: 4, file: 'd4.html', topic: '待填入課題名稱（第 4 課）', ready: false },
+                    { id: 'd5', code: 'D-05', num: 5, file: 'd5.html', topic: '待填入課題名稱（第 5 課）', ready: false },
+                    { id: 'd6', code: 'D-06', num: 6, file: 'd6.html', topic: '待填入課題名稱（第 6 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'E',
+                shortName: 'E書',
+                name: '必修 E書｜資訊及通訊科技對社會的影響',
+                part: 'compulsory',
+                color: 'amber',
+                description: '涵蓋數碼公民素養、私隱、知識產權、資訊保安與科技趨勢（第 1 至 3 課）。',
+                lessons: [
+                    { id: 'e1', code: 'E-01', num: 1, file: 'e1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'e2', code: 'E-02', num: 2, file: 'e2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'e3', code: 'E-03', num: 3, file: 'e3.html', topic: '待填入課題名稱（第 3 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'EA',
+                shortName: '選修A',
+                name: '選修 A書｜數據庫',
+                part: 'elective',
+                color: 'rose',
+                description: '涵蓋關聯式數據庫設計、ER 圖、規範化及 SQL 查詢與應用（第 1 至 5 課）。',
+                lessons: [
+                    { id: 'ea1', code: '選A-01', num: 1, file: 'ea1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'ea2', code: '選A-02', num: 2, file: 'ea2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'ea3', code: '選A-03', num: 3, file: 'ea3.html', topic: '待填入課題名稱（第 3 課）', ready: false },
+                    { id: 'ea4', code: '選A-04', num: 4, file: 'ea4.html', topic: '待填入課題名稱（第 4 課）', ready: false },
+                    { id: 'ea5', code: '選A-05', num: 5, file: 'ea5.html', topic: '待填入課題名稱（第 5 課）', ready: false }
+                ]
+            },
+            {
+                bookId: 'EC',
+                shortName: '選修C',
+                name: '選修 C書｜算法與程式編寫',
+                part: 'elective',
+                color: 'teal',
+                description: '涵蓋進階數據結構、搜尋與排序演算法、副程式與程式開發實務（第 1 至 8 課）。',
+                lessons: [
+                    { id: 'ec1', code: '選C-01', num: 1, file: 'ec1.html', topic: '待填入課題名稱（第 1 課）', ready: false },
+                    { id: 'ec2', code: '選C-02', num: 2, file: 'ec2.html', topic: '待填入課題名稱（第 2 課）', ready: false },
+                    { id: 'ec3', code: '選C-03', num: 3, file: 'ec3.html', topic: '待填入課題名稱（第 3 課）', ready: false },
+                    { id: 'ec4', code: '選C-04', num: 4, file: 'ec4.html', topic: '待填入課題名稱（第 4 課）', ready: false },
+                    { id: 'ec5', code: '選C-05', num: 5, file: 'ec5.html', topic: '待填入課題名稱（第 5 課）', ready: false },
+                    { id: 'ec6', code: '選C-06', num: 6, file: 'ec6.html', topic: '待填入課題名稱（第 6 課）', ready: false },
+                    { id: 'ec7', code: '選C-07', num: 7, file: 'ec7.html', topic: '待填入課題名稱（第 7 課）', ready: false },
+                    { id: 'ec8', code: '選C-08', num: 8, file: 'ec8.html', topic: '待填入課題名稱（第 8 課）', ready: false }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           2. THEME COLOR MAP (Safe static Tailwind class strings)
+        ========================================================================= */
+        const COLOR_STYLES = {
+            indigo: {
+                badge: 'bg-indigo-100 text-indigo-700',
+                pillActive: 'bg-indigo-600 text-white shadow-sm',
+                borderTop: 'border-t-indigo-500',
+                bar: 'bg-indigo-600',
+                hoverBorder: 'hover:border-indigo-400',
+                codeBg: 'bg-indigo-50 text-indigo-700'
+            },
+            sky: {
+                badge: 'bg-sky-100 text-sky-700',
+                pillActive: 'bg-sky-600 text-white shadow-sm',
+                borderTop: 'border-t-sky-500',
+                bar: 'bg-sky-600',
+                hoverBorder: 'hover:border-sky-400',
+                codeBg: 'bg-sky-50 text-sky-700'
+            },
+            emerald: {
+                badge: 'bg-emerald-100 text-emerald-700',
+                pillActive: 'bg-emerald-600 text-white shadow-sm',
+                borderTop: 'border-t-emerald-500',
+                bar: 'bg-emerald-600',
+                hoverBorder: 'hover:border-emerald-400',
+                codeBg: 'bg-emerald-50 text-emerald-700'
+            },
+            violet: {
+                badge: 'bg-violet-100 text-violet-700',
+                pillActive: 'bg-violet-600 text-white shadow-sm',
+                borderTop: 'border-t-violet-500',
+                bar: 'bg-violet-600',
+                hoverBorder: 'hover:border-violet-400',
+                codeBg: 'bg-violet-50 text-violet-700'
+            },
+            amber: {
+                badge: 'bg-amber-100 text-amber-800',
+                pillActive: 'bg-amber-600 text-white shadow-sm',
+                borderTop: 'border-t-amber-500',
+                bar: 'bg-amber-500',
+                hoverBorder: 'hover:border-amber-400',
+                codeBg: 'bg-amber-50 text-amber-800'
+            },
+            rose: {
+                badge: 'bg-rose-100 text-rose-700',
+                pillActive: 'bg-rose-600 text-white shadow-sm',
+                borderTop: 'border-t-rose-500',
+                bar: 'bg-rose-600',
+                hoverBorder: 'hover:border-rose-400',
+                codeBg: 'bg-rose-50 text-rose-700'
+            },
+            teal: {
+                badge: 'bg-teal-100 text-teal-700',
+                pillActive: 'bg-teal-600 text-white shadow-sm',
+                borderTop: 'border-t-teal-500',
+                bar: 'bg-teal-600',
+                hoverBorder: 'hover:border-teal-400',
+                codeBg: 'bg-teal-50 text-teal-700'
+            }
+        };
+
+        /* =========================================================================
+           3. IN-MEMORY APPLICATION STATE
+        ========================================================================= */
+        const state = {
+            viewMode: 'cards',        // 'cards' | 'table'
+            partFilter: 'all',        // 'all' | 'compulsory' | 'elective'
+            bookFilter: 'ALL',        // 'ALL' | bookId
+            statusFilter: 'all',      // 'all' | 'ready' | 'pending' | 'completed'
+            searchQuery: '',
+            completedIds: new Set(),  // In-memory studied checkboxes for current session
+            collapsedBooks: new Set(),
+            managerBookId: 'A'
+        };
+
+        /* =========================================================================
+           4. UTILITY FUNCTIONS
+        ========================================================================= */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+
+        function getAllLessons() {
+            return CURRICULUM_DATA.flatMap(book =>
+                book.lessons.map(lesson => ({ ...lesson, book }))
+            );
+        }
+
+        /**
+         * Returns books with filtered lessons according to active search & filters.
+         */
+        function getFilteredCurriculum() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return CURRICULUM_DATA
+                .filter(book => {
+                    if (state.partFilter !== 'all' && book.part !== state.partFilter) return false;
+                    if (state.bookFilter !== 'ALL' && book.bookId !== state.bookFilter) return false;
+                    return true;
+                })
+                .map(book => {
+                    const matchedLessons = book.lessons.filter(lesson => {
+                        // Status filter
+                        if (state.statusFilter === 'ready' && !lesson.ready) return false;
+                        if (state.statusFilter === 'pending' && lesson.ready) return false;
+                        if (state.statusFilter === 'completed' && !state.completedIds.has(lesson.id)) return false;
+
+                        // Search filter
+                        if (q) {
+                            const haystack = [
+                                book.shortName,
+                                book.name,
+                                lesson.code,
+                                lesson.file,
+                                `第${lesson.num}課`,
+                                `第 ${lesson.num} 課`,
+                                lesson.topic
+                            ].join(' ').toLowerCase();
+                            if (!haystack.includes(q)) return false;
+                        }
+                        return true;
+                    });
+                    return { ...book, lessons: matchedLessons };
+                })
+                .filter(book => book.lessons.length > 0);
+        }
+
+        /* =========================================================================
+           5. RENDERING: STATS, FILTERS, CARDS VIEW & TABLE VIEW
+        ========================================================================= */
+        function updateOverviewStats() {
+            const all = getAllLessons();
+            const total = all.length; // 36
+            const readyCount = all.filter(l => l.ready).length;
+            const doneCount = all.filter(l => state.completedIds.has(l.id)).length;
+
+            const readyPct = Math.round((readyCount / total) * 100);
+            const donePct = Math.round((doneCount / total) * 100);
+
+            document.getElementById('stat-ready-count').textContent = readyCount;
+            document.getElementById('stat-ready-pct').textContent = `${readyPct}%`;
+            document.getElementById('stat-ready-bar').style.width = `${readyPct}%`;
+
+            document.getElementById('stat-done-count').textContent = doneCount;
+            document.getElementById('stat-done-pct').textContent = `${donePct}%`;
+            document.getElementById('stat-done-bar').style.width = `${donePct}%`;
+        }
+
+        function renderPartFilterButtons() {
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                const active = btn.dataset.part === state.partFilter;
+                btn.className = `part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    active ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                }`;
+            });
+        }
+
+        function renderBookPills() {
+            const container = document.getElementById('book-filter-pills');
+            const allActive = state.bookFilter === 'ALL';
+
+            const pillsHtml = [
+                `<button onclick="setBookFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                    allActive ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }">全部書冊 (7)</button>`
+            ];
+
+            CURRICULUM_DATA.forEach(book => {
+                // Respect part filter visibility
+                if (state.partFilter !== 'all' && book.part !== state.partFilter) return;
+                const active = state.bookFilter === book.bookId;
+                const style = COLOR_STYLES[book.color];
+                const readyNum = book.lessons.filter(l => l.ready).length;
+                pillsHtml.push(`
+                    <button onclick="setBookFilter('${book.bookId}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
+                        active ? style.pillActive : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }">
+                        <span>${escapeHtml(book.shortName)}</span>
+                        <span class="opacity-80 font-mono text-[11px]">${readyNum}/${book.lessons.length}</span>
+                    </button>
+                `);
+            });
+
+            container.innerHTML = pillsHtml.join('');
+        }
+
+        function renderAll() {
+            updateOverviewStats();
+            renderPartFilterButtons();
+            renderBookPills();
+
+            const filteredBooks = getFilteredCurriculum();
+            const totalMatched = filteredBooks.reduce((sum, b) => sum + b.lessons.length, 0);
+
+            const cardsEl = document.getElementById('cards-view');
+            const tableEl = document.getElementById('table-view');
+            const emptyEl = document.getElementById('empty-state');
+
+            if (totalMatched === 0) {
+                cardsEl.classList.add('hidden');
+                tableEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+
+            if (state.viewMode === 'cards') {
+                cardsEl.classList.remove('hidden');
+                tableEl.classList.add('hidden');
+                renderCardsView(filteredBooks);
+            } else {
+                cardsEl.classList.add('hidden');
+                tableEl.classList.remove('hidden');
+                renderTableView(filteredBooks, totalMatched);
+            }
+        }
+
+        function renderCardsView(books) {
+            const container = document.getElementById('cards-view');
+            container.innerHTML = books.map(book => {
+                const style = COLOR_STYLES[book.color];
+                const fullBook = CURRICULUM_DATA.find(b => b.bookId === book.bookId);
+                const readyCount = fullBook.lessons.filter(l => l.ready).length;
+                const totalBookLessons = fullBook.lessons.length;
+                const readyPct = Math.round((readyCount / totalBookLessons) * 100);
+                const isCollapsed = state.collapsedBooks.has(book.bookId);
+
+                return `
+                    <article class="bg-white rounded-3xl border border-slate-200/80 border-t-4 ${style.borderTop} shadow-sm overflow-hidden">
+                        <!-- Book Header -->
+                        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${style.badge}">
+                                        ${book.part === 'compulsory' ? '必修部分' : '選修部分'}
+                                    </span>
+                                    <span class="text-xs font-mono font-bold text-slate-400">
+                                        ${fullBook.lessons[0].file} – ${fullBook.lessons[totalBookLessons - 1].file}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-black text-slate-900">${escapeHtml(book.name)}</h3>
+                                <p class="text-xs sm:text-sm text-slate-500">${escapeHtml(book.description)}</p>
+                            </div>
+
+                            <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+                                <div class="text-right">
+                                    <div class="text-xs font-bold text-slate-500">已上線進度</div>
+                                    <div class="text-sm font-black text-slate-800 font-mono">${readyCount} / ${totalBookLessons} 課</div>
+                                    <div class="w-24 h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                                        <div class="h-full ${style.bar} rounded-full transition-all duration-300" style="width: ${readyPct}%"></div>
+                                    </div>
+                                </div>
+                                <button onclick="toggleBookCollapse('${book.bookId}')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition" aria-label="摺疊或展開書冊">
+                                    <svg class="w-4 h-4 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lesson Cards Grid -->
+                        <div class="${isCollapsed ? 'hidden' : ''} p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 bg-slate-50/50">
+                            ${book.lessons.map(lesson => {
+                                const isDone = state.completedIds.has(lesson.id);
+                                return `
+                                    <div
+                                        onclick="openLesson('${lesson.id}')"
+                                        role="button"
+                                        tabindex="0"
+                                        onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); openLesson('${lesson.id}'); }"
+                                        class="group relative bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 ${style.hoverBorder} hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-4"
+                                    >
+                                        <div class="space-y-2.5">
+                                            <!-- Card Top Badges -->
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold ${style.codeBg}">${escapeHtml(lesson.code)}</span>
+                                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-semibold bg-slate-100 text-slate-500">${escapeHtml(lesson.file)}</span>
+                                                </div>
+                                                ${lesson.ready
+                                                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>已上線</span>'
+                                                    : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">待製作</span>'
+                                                }
+                                            </div>
+
+                                            <!-- Lesson Title & Topic -->
+                                            <div>
+                                                <h4 class="font-bold text-slate-900 text-base group-hover:text-indigo-700 transition">
+                                                    ${escapeHtml(book.shortName)} 第 ${lesson.num} 課
+                                                </h4>
+                                                <p class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                                                    ${escapeHtml(lesson.topic)}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card Footer -->
+                                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                                            <button
+                                                type="button"
+                                                onclick="event.stopPropagation(); toggleLessonDone('${lesson.id}')"
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                                                    isDone
+                                                        ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                                        : 'bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+                                                }"
+                                            >
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                <span>${isDone ? '已溫習' : '標記已溫習'}</span>
+                                            </button>
+
+                                            <span class="text-xs font-bold ${lesson.ready ? 'text-indigo-600 group-hover:translate-x-0.5' : 'text-slate-400'} transition-transform inline-flex items-center gap-1">
+                                                ${lesson.ready ? '進入課堂 →' : '檢視狀態 →'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderTableView(books, totalMatched) {
+            document.getElementById('table-match-count').textContent = `顯示 ${totalMatched} 課`;
+            const tbody = document.getElementById('table-view-body');
+            const rows = [];
+
+            books.forEach(book => {
+                const style = COLOR_STYLES[book.color];
+                book.lessons.forEach(lesson => {
+                    rows.push(`
+                        <tr class="hover:bg-slate-50/90 transition">
+                            <td class="p-3.5 whitespace-nowrap">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${style.codeBg}">${escapeHtml(lesson.code)}</span>
+                            </td>
+                            <td class="p-3.5 whitespace-nowrap font-bold text-slate-700 text-xs sm:text-sm">
+                                ${escapeHtml(book.shortName)}
+                                <span class="text-[11px] font-medium text-slate-400 ml-1">(${book.part === 'compulsory' ? '必修' : '選修'})</span>
+                            </td>
+                            <td class="p-3.5">
+                                <div class="font-bold text-slate-900">第 ${lesson.num} 課</div>
+                                <div class="text-xs text-slate-500">${escapeHtml(lesson.topic)}</div>
+                            </td>
+                            <td class="p-3.5 whitespace-nowrap">
+                                <code class="font-mono text-xs font-bold bg-slate-100 text-slate-800 px-2 py-1 rounded-lg">${escapeHtml(lesson.file)}</code>
+                            </td>
+                            <td class="p-3.5 whitespace-nowrap">
+                                ${lesson.ready
+                                    ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>已上線</span>'
+                                    : '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">待製作</span>'
+                                }
+                            </td>
+                            <td class="p-3.5 text-center whitespace-nowrap">
+                                <button onclick="openLesson('${lesson.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                                    lesson.ready
+                                        ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                }">
+                                    ${lesson.ready ? '開啟課堂' : '嘗試開啟'}
+                                </button>
+                            </td>
+                        </tr>
+                    `);
+                });
+            });
+
+            tbody.innerHTML = rows.join('');
+        }
+
+        /* =========================================================================
+           6. USER INTERACTIONS & FILTERS
+        ========================================================================= */
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            document.getElementById('view-btn-cards').className = mode === 'cards'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            document.getElementById('view-btn-table').className = mode === 'table'
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            renderAll();
+        }
+
+        function setPartFilter(part) {
+            state.partFilter = part;
+            // Reset selected book if it does not belong to the new part filter
+            if (state.bookFilter !== 'ALL') {
+                const selectedBook = CURRICULUM_DATA.find(b => b.bookId === state.bookFilter);
+                if (selectedBook && part !== 'all' && selectedBook.part !== part) {
+                    state.bookFilter = 'ALL';
+                }
+            }
+            renderAll();
+        }
+
+        function setBookFilter(bookId) {
+            state.bookFilter = bookId;
+            renderAll();
+        }
+
+        function setStatusFilter(val) {
+            state.statusFilter = val;
+            renderAll();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            document.getElementById('search-clear-btn').classList.toggle('hidden', val.length === 0);
+            renderAll();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function resetAllFilters() {
+            state.partFilter = 'all';
+            state.bookFilter = 'ALL';
+            state.statusFilter = 'all';
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-clear-btn').classList.add('hidden');
+            document.getElementById('status-filter').value = 'all';
+            renderAll();
+        }
+
+        function toggleBookCollapse(bookId) {
+            if (state.collapsedBooks.has(bookId)) {
+                state.collapsedBooks.delete(bookId);
+            } else {
+                state.collapsedBooks.add(bookId);
+            }
+            renderAll();
+        }
+
+        function toggleLessonDone(lessonId) {
+            if (state.completedIds.has(lessonId)) {
+                state.completedIds.delete(lessonId);
+                showToast('已取消溫習標記');
+            } else {
+                state.completedIds.add(lessonId);
+                showToast('已標記此課為「已溫習」✓');
+            }
+            renderAll();
+        }
+
+        /**
+         * Opens a ready lesson directly, or shows a friendly modal for pending lessons.
+         */
+        function openLesson(lessonId) {
+            const found = getAllLessons().find(l => l.id === lessonId);
+            if (!found) return;
+
+            if (found.ready) {
+                window.location.href = found.file;
+            } else {
+                document.getElementById('pm-badge').textContent = `${found.code}・待製作單元`;
+                document.getElementById('pm-title').textContent = `${found.book.shortName} 第 ${found.num} 課`;
+                document.getElementById('pm-filename').textContent = found.file;
+                document.getElementById('pm-direct-link').setAttribute('href', found.file);
+                document.getElementById('pending-modal').classList.remove('hidden');
+            }
+        }
+
+        function closePendingModal() {
+            document.getElementById('pending-modal').classList.add('hidden');
+        }
+
+        function openGuideModal() {
+            document.getElementById('guide-modal').classList.remove('hidden');
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           7. CURRICULUM MANAGER MODAL (VISUAL EDITOR & CONFIG COPIER)
+        ========================================================================= */
+        function openManagerModal() {
+            document.getElementById('manager-modal').classList.remove('hidden');
+            renderManagerModal();
+        }
+
+        function closeManagerModal() {
+            document.getElementById('manager-modal').classList.add('hidden');
+            renderAll();
+        }
+
+        function selectManagerBook(bookId) {
+            state.managerBookId = bookId;
+            renderManagerModal();
+        }
+
+        function renderManagerModal() {
+            const tabsEl = document.getElementById('manager-book-tabs');
+            tabsEl.innerHTML = CURRICULUM_DATA.map(book => {
+                const active = book.bookId === state.managerBookId;
+                return `
+                    <button onclick="selectManagerBook('${book.bookId}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                        active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                    }">${escapeHtml(book.shortName)} (${book.lessons.length})</button>
+                `;
+            }).join('');
+
+            const activeBook = CURRICULUM_DATA.find(b => b.bookId === state.managerBookId);
+            const listEl = document.getElementById('manager-lesson-list');
+            listEl.innerHTML = activeBook.lessons.map((lesson, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-bold text-slate-700">${escapeHtml(lesson.code)}</span>
+                        <code class="font-mono text-xs font-bold text-indigo-700">${escapeHtml(lesson.file)}</code>
+                    </div>
+                    <input
+                        type="text"
+                        value="${escapeHtml(lesson.topic)}"
+                        oninput="updateLessonTopic('${activeBook.bookId}', ${idx}, this.value)"
+                        placeholder="輸入此課課題名稱..."
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    >
+                    <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 select-none bg-white px-3 py-2 rounded-xl border border-slate-200">
+                        <input
+                            type="checkbox"
+                            ${lesson.ready ? 'checked' : ''}
+                            onchange="updateLessonReady('${activeBook.bookId}', ${idx}, this.checked)"
+                            class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                        >
+                        <span class="text-xs font-bold ${lesson.ready ? 'text-emerald-700' : 'text-slate-500'}">已上線</span>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function updateLessonTopic(bookId, lessonIdx, newTopic) {
+            const book = CURRICULUM_DATA.find(b => b.bookId === bookId);
+            if (book && book.lessons[lessonIdx]) {
+                book.lessons[lessonIdx].topic = newTopic;
+                renderAll();
+            }
+        }
+
+        function updateLessonReady(bookId, lessonIdx, isReady) {
+            const book = CURRICULUM_DATA.find(b => b.bookId === bookId);
+            if (book && book.lessons[lessonIdx]) {
+                book.lessons[lessonIdx].ready = isReady;
+                renderManagerModal();
+                renderAll();
+            }
+        }
+
+        /**
+         * Copies the updated CURRICULUM_DATA JavaScript snippet using document.execCommand('copy')
+         * for reliable execution inside sandboxed iframes and static browsers.
+         */
+        function copyCurriculumConfig() {
+            try {
+                const snippet = 'const CURRICULUM_DATA = ' + JSON.stringify(CURRICULUM_DATA, null, 4) + ';';
+                const textarea = document.createElement('textarea');
+                textarea.value = snippet;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (ok) {
+                    showToast('已複製最新 CURRICULUM_DATA 設定碼 ✓');
+                } else {
+                    showToast('複製失敗，請重試或手動編輯設定區');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('複製過程出現錯誤，請重試');
+            }
+        }
+
+        /* =========================================================================
+           8. INITIALIZATION & KEYBOARD SHORTCUTS
+        ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+
+            // Close any open modal with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closePendingModal();
+                    closeGuideModal();
+                    closeManagerModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
